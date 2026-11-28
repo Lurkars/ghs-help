@@ -213,6 +213,11 @@
                 <strong>Mercenary Packs</strong>
               </li>
               <li>
+                <span class="edition-badge badge-all">RPG</span>
+                <strong>Gloomhaven RPG</strong> (work in progress, incl. RPG
+                character sheets with attributes, talents and skills)
+              </li>
+              <li>
                 <span class="edition-badge badge-cs">CS</span>
                 <strong>Crimson Scales</strong> (community)
               </li>
@@ -341,6 +346,14 @@
               Press <span class="key">?</span> at any time to display the full
               keyboard shortcut reference.
             </p>
+            <p>
+              The undo dialog also shows the <strong>Log</strong>: every change,
+              undo and redo with its time and round number, including changes
+              received via the server. It is filtered to the current campaign
+              by default and can be switched to all campaigns. The log stores
+              no game state, so it can be much longer than the undo history
+              (see <em>Max. number of log entries</em>).
+            </p>
 
             <a class="top-link" href="#top">↑ Top</a>
           </section>
@@ -387,6 +400,13 @@
               <strong>flow-chart button</strong> in the picker shows the
               scenario unlock tree. For custom scenarios, choose
               <em>Custom</em> and enter the details manually.
+            </p>
+            <p>
+              The scenario dialog shows the scenario setup (monsters, standees,
+              overlays) before the first round. Check <strong>Setup</strong> in
+              the dialog to keep it visible during the scenario, too. Scenario
+              requirements (e.g. completed scenarios or required character
+              traits) are checked, and you can start the scenario anyway.
             </p>
 
             <h3>Adding Monsters Manually</h3>
@@ -527,6 +547,52 @@
                 character's level mid-campaign.
               </li>
             </ul>
+            <p>
+              With <em>Character Full View</em> enabled,
+              <i class="uppercase">double-click</i> a character icon to open a
+              standalone full view (character board and sheet), e.g. for a
+              player's own device connected to the same server.
+            </p>
+
+            <h3>Character Ability Cards</h3>
+            <p>
+              Enable <em>Ability Cards</em> in the Character settings to play
+              with ability cards per character. Click the hand size on the
+              character board to manage the cards:
+            </p>
+            <ul>
+              <li>
+                <strong>Choose hand</strong>: select your hand according to the
+                hand size, then apply.
+              </li>
+              <li>
+                <strong>Select cards</strong>: each round choose 2 cards from
+                your hand (the leading card sets the initiative,
+                <em>Switch leading card</em> swaps them) or declare a
+                <strong>long rest</strong>.
+              </li>
+              <li>
+                <strong>Play cards</strong>: on your turn click the half you
+                play on each card (click again for its default action, Attack 2
+                / Move 2), then apply. Cards go to the discard, lost or active
+                pile automatically.
+              </li>
+              <li>
+                <strong>Resting</strong>: with less than 2 cards in hand take a
+                short rest (a random card is lost; keep it and lose another for
+                1 damage) or a long rest (choose the card to lose).
+              </li>
+              <li>
+                <strong>Edit Deck</strong>: add or remove cards from the
+                character's ability deck, enhance cards or reset the deck.
+                <i class="uppercase">double-click</i> disables ability cards for
+                a single character.
+              </li>
+            </ul>
+            <p>
+              GHS warns at <strong>Draw</strong> if not all characters with
+              ability cards have selected their cards.
+            </p>
 
             <h3>Adding Character Summons</h3>
             <p>
@@ -561,6 +627,14 @@
               have acted. GHS wanes elements and resets the turn order. Then set
               character initiatives and press <strong>Draw</strong> to draw new
               ability cards and start the next round.
+            </p>
+            <p>
+              The <strong>Round Clock</strong> next to the Draw button shows the
+              time of the current round and the time in-between. In the
+              scenario dialog you can set <strong>Round Resets</strong> to
+              offset the round counter (positive adds rounds, negative
+              subtracts). In Frosthaven GHS reminds you before the first round
+              if not all Challenge cards are drawn.
             </p>
 
             <a class="top-link" href="#top">↑ Top</a>
@@ -907,6 +981,15 @@
               where you can add or edit the sections (outpost events, building
               upgrades, etc.) scheduled for that week.
             </p>
+            <p>
+              When a week passes, its calendar sections are applied
+              automatically (<em>Auto. apply calendar sections</em>). Rewards
+              that need a choice open a distribution dialog, and sections that
+              must be read show a hint for the Section Book. Event cards with
+              resource or item effects also open the
+              <strong>Distribute Event Effects</strong> dialog to choose who
+              receives or pays what.
+            </p>
 
             <h3>Town Guard Deck</h3>
             <p>
@@ -1018,6 +1101,14 @@
               its requirements with checkable counters that you fill in as
               conditions are met. When all requirements are complete the
               character is ready to retire.
+            </p>
+            <p>
+              Use <strong>Draw a Personal Quest card</strong> to draw from the
+              available cards (draw again or choose the selected card).
+              Requirements GHS can track (e.g. completed scenarios of a chain)
+              are tracked automatically; toggle automatic tracking per quest to
+              track progress manually. In the campaign sheet personal quests
+              can be set up and locked or unlocked manually.
             </p>
 
             <h3>Retiring a Character</h3>
@@ -1427,6 +1518,15 @@
               game code matching their permission level.
             </p>
 
+            <h3>Server Commands</h3>
+            <p>
+              Besides syncing the game state, the server can send
+              <strong>commands</strong> (e.g. change HP, toggle an element, play
+              a sound) that GHS validates and executes like an action in the
+              UI, including an undo step. This allows external tools and
+              devices to control the game.
+            </p>
+
             <h3>Self-Hosting</h3>
             <p>
               To run your own server, see the
@@ -1492,6 +1592,13 @@
                 rel="noopener"
                 >GHS GitHub repository</a
               >.
+            </p>
+            <p>
+              If the data of an edition your game uses cannot be loaded, GHS
+              shows a warning and stops saving to keep your game from being
+              saved incomplete. Choose <strong>Reload</strong> to try again, or
+              <strong>Continue anyway</strong> (everything using the missing
+              data gets lost).
             </p>
 
             <h3>Envelope X &amp; Envelope V</h3>
@@ -1571,6 +1678,9 @@
               <li>
                 <strong>Event Cards</strong>: enable road, city, and outpost
                 event drawing (requires Party Sheet). <em>[default: off]</em>
+              </li>
+              <li>
+                <strong>Forteller Campaign Link</strong>: paste the link of your Forteller campaign (forteller.gg/play/...) per edition; scenarios, sections and events then link to their narration in Forteller.
               </li>
               <li>
                 <strong>AM Deck with Advantage/Disadvantage</strong>: track
@@ -1717,11 +1827,15 @@
                 number instead of initiative. <em>[default: off]</em>
               </li>
               <li>
+                <strong>Ability Cards</strong>: play with ability cards per character (see Character Ability Cards). <em>[default: off]</em>
+              </li>
+              <li>
                 <strong>Display Hand Size &amp; Level</strong>: show hand-size
                 and level info on character boards. <em>[default: off]</em>
               </li>
               <li>
-                <strong>Display Traits</strong>: show character traits.
+                <strong>Display Traits/Attributes</strong>: show character
+                traits or RPG attributes on the character board.
                 <em>[default: off]</em>
               </li>
               <li>
@@ -1879,8 +1993,10 @@
                 characters. <em>[default: on]</em>
               </li>
               <li>
-                <strong>Draw Random Item on Loot</strong>: auto-draw a random
-                item when looting (requires Apply Loot to Character).
+                <strong>Equip Random Item from Loot</strong>: add the item of a
+                random item loot card to the looting character and equip it (or
+                sell it, if already owned); if disabled, the item is only
+                unlocked (requires Apply Loot to Character).
                 <em>[default: on]</em>
               </li>
               <li>
@@ -1891,6 +2007,9 @@
               <li>
                 <strong>Auto Pass Calendar Time</strong>: automatically advance
                 the calendar. <em>[default: on]</em>
+              </li>
+              <li>
+                <strong>Auto. apply calendar sections</strong>: apply the effects of calendar sections when passing a week instead of opening each section. <em>[default: on]</em>
               </li>
               <li>
                 <strong>Apply Building Bonuses</strong>: auto-apply building
@@ -1907,6 +2026,9 @@
               <li>
                 <strong>Apply Challenges</strong>: automatically apply
                 challenges (requires Challenges). <em>[default: on]</em>
+              </li>
+              <li>
+                <strong>Challenges Reminder</strong>: remind before the first round if not all challenge cards are drawn (requires Challenges). <em>[default: on]</em>
               </li>
               <li>
                 <strong>Trials</strong>: enable FH trial cards (shown only when
@@ -1947,6 +2069,15 @@
               <li>
                 <strong>Add Gloomhaven Items</strong>: include GH items in FH
                 campaigns. <em>[default: off]</em>
+              </li>
+              <li>
+                <strong>Add Gloomhaven 2nd Edition Items</strong>: include GH2e items in FH campaigns as stated in the official FAQ. <em>[default: off]</em>
+              </li>
+              <li>
+                <strong>Add Frosthaven Items</strong>: include FH items in GH2e campaigns as stated in the official FAQ. <em>[default: off]</em>
+              </li>
+              <li>
+                <strong>Always Faction Envelopes</strong>: unlock the content of the sealed GH2e faction envelopes for all campaigns. <em>[default: off]</em>
               </li>
               <li>
                 <strong>Advantage/Disadvantage Rolling House Rule</strong>:
@@ -2123,8 +2254,8 @@
                 sheet layout. <em>[default: off]</em>
               </li>
               <li>
-                <strong>Character Full View</strong>: expanded character board
-                display. <em>[default: off]</em>
+                <strong>Character Full View</strong>: double-click a character
+                icon to open a standalone full view (board and sheet). <em>[default: off]</em>
               </li>
               <li>
                 <strong>Compact Character Boards</strong>: smaller character
@@ -2182,6 +2313,9 @@
             <h4>Game Clock</h4>
             <ul>
               <li>
+                <strong>Round Clock</strong>: show the time of the round and in-between next to the Draw button. <em>[default: on]</em>
+              </li>
+              <li>
                 <strong>Game Clock</strong>: display a play-time timer.
                 <em>[default: off]</em>
               </li>
@@ -2218,6 +2352,9 @@
                 <em>[default: 100]</em>
               </li>
               <li>
+                <strong>Max. number of log entries</strong>: length of the log (see Undo &amp; Redo); -1 for unlimited. <em>[default: 1000]</em>
+              </li>
+              <li>
                 <strong>Long Press for Double-Click</strong>: use long-press
                 instead of double-tap on touch devices.
                 <em>[default: on]</em>
@@ -2231,20 +2368,23 @@
                 <em>[default: on]</em>
               </li>
               <li>
-                <strong>Drag HP</strong>: drag to adjust hit points (requires
-                Drag Values). <em>[default: on]</em>
+                <strong>Scroll Wheel Values</strong>: change values with the mouse or trackpad scroll wheel; hold Shift for steps of 5. <em>[default: on]</em>
               </li>
               <li>
-                <strong>Drag Initiative</strong>: drag to adjust initiative
-                (requires Drag Values). <em>[default: on]</em>
+                <strong>Drag/Scroll HP</strong>: drag to adjust hit points (requires
+                Drag Values or Scroll Wheel Values). <em>[default: on]</em>
               </li>
               <li>
-                <strong>Drag Loot</strong>: drag to adjust loot (requires Drag
-                Values). <em>[default: on]</em>
+                <strong>Drag/Scroll Initiative</strong>: drag to adjust initiative
+                (requires Drag Values or Scroll Wheel Values). <em>[default: on]</em>
               </li>
               <li>
-                <strong>Drag XP</strong>: drag to adjust experience (requires
-                Drag Values). <em>[default: on]</em>
+                <strong>Drag/Scroll Loot</strong>: drag to adjust loot (requires Drag
+                Values or Scroll Wheel Values). <em>[default: on]</em>
+              </li>
+              <li>
+                <strong>Drag/Scroll XP</strong>: drag to adjust experience (requires
+                Drag Values or Scroll Wheel Values). <em>[default: on]</em>
               </li>
             </ul>
             <h4>Presets</h4>
@@ -2258,7 +2398,10 @@
                 Assistant behaviour.
               </li>
               <li>
-                <strong>Debug Settings</strong>: open advanced debug tools.
+                <strong>Debug Settings</strong>: open advanced debug tools,
+                e.g. the <strong>Soundboard</strong> (sounds by id and URL,
+                played by their position in the list - sync this setting across
+                clients).
               </li>
             </ul>
 
