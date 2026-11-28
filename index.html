@@ -349,10 +349,10 @@
             <p>
               The undo dialog also shows the <strong>Log</strong>: every change,
               undo and redo with its time and round number, including changes
-              received via the server. It is filtered to the current campaign
-              by default and can be switched to all campaigns. The log stores
-              no game state, so it can be much longer than the undo history
-              (see <em>Max. number of log entries</em>).
+              received via the server. It is filtered to the current campaign by
+              default and can be switched to all campaigns. The log stores no
+              game state, so it can be much longer than the undo history (see
+              <em>Max. number of log entries</em>).
             </p>
 
             <a class="top-link" href="#top">↑ Top</a>
@@ -584,7 +584,7 @@
               </li>
               <li>
                 <strong>Edit Deck</strong>: add or remove cards from the
-                character's ability deck, enhance cards or reset the deck.
+                character's ability deck or reset it.
                 <i class="uppercase">double-click</i> disables ability cards for
                 a single character.
               </li>
@@ -630,11 +630,11 @@
             </p>
             <p>
               The <strong>Round Clock</strong> next to the Draw button shows the
-              time of the current round and the time in-between. In the
-              scenario dialog you can set <strong>Round Resets</strong> to
-              offset the round counter (positive adds rounds, negative
-              subtracts). In Frosthaven GHS reminds you before the first round
-              if not all Challenge cards are drawn.
+              time of the current round and the time in-between. In the scenario
+              dialog you can set <strong>Round Resets</strong> to offset the
+              round counter (positive adds rounds, negative subtracts). In
+              Frosthaven GHS reminds you before the first round if not all
+              Challenge cards are drawn.
             </p>
 
             <a class="top-link" href="#top">↑ Top</a>
@@ -984,9 +984,10 @@
             <p>
               When a week passes, its calendar sections are applied
               automatically (<em>Auto. apply calendar sections</em>). Rewards
-              that need a choice open a distribution dialog, and sections that
-              must be read show a hint for the Section Book. Event cards with
-              resource or item effects also open the
+              are given without opening each section; if disabled, each section
+              opens to distribute its rewards. Sections you have to read show a
+              hint for the Section Book. Event cards with resource or item
+              effects also open the
               <strong>Distribute Event Effects</strong> dialog to choose who
               receives or pays what.
             </p>
@@ -998,6 +999,45 @@
               Sheet to draw cards and resolve outpost attacks. It can also be
               triggered during scenarios when event cards contain outpost attack
               effects.
+            </p>
+
+            <h3>Outpost Attacks</h3>
+            <p>
+              Outpost events with an attack start the outpost attack
+              automatically. To start one manually, open
+              <strong>Event Effects</strong> and choose
+              <strong>Outpost Attack</strong>, then enter the attack value and
+              number of targets. The outpost attack dialog shows:
+            </p>
+            <ul>
+              <li>
+                <strong>Base Defense</strong>: the party's defense plus the
+                bonus from morale.
+              </li>
+              <li>
+                <strong>Targeted Buildings</strong>: the buildings hit by the
+                attack, selected by the card's targeting (boundaries, parity,
+                level order, distance). Drag buildings between
+                <em>Targeted</em> and <em>Other Buildings</em> to change the
+                order, or use <strong>Randomize</strong>.
+              </li>
+              <li>
+                <strong>Soldiers</strong>: with intact Barracks, choose how many
+                soldiers to use for the current target. Using soldiers (they are
+                lost) gives advantage for this draw, wrecked Barracks give
+                disadvantage.
+              </li>
+            </ul>
+            <p>
+              For each target draw from the Town Guard deck. GHS compares the
+              result with the attack and marks the building as damaged or
+              wrecked (a <em>wreck</em> card always wrecks, a
+              <em>success</em> card always defends). Resources shown on drawn
+              Town Guard cards can be turned off before they are given. Click
+              <strong>Next Target</strong> to continue and
+              <strong>Finish</strong> to apply the results. An outpost attack is
+              part of the synced game state, so all connected clients follow it,
+              and it can be cancelled from Event Effects.
             </p>
 
             <h3>Morale</h3>
@@ -1107,8 +1147,8 @@
               available cards (draw again or choose the selected card).
               Requirements GHS can track (e.g. completed scenarios of a chain)
               are tracked automatically; toggle automatic tracking per quest to
-              track progress manually. In the campaign sheet personal quests
-              can be set up and locked or unlocked manually.
+              track progress manually. In the campaign sheet personal quests can
+              be set up and locked or unlocked manually.
             </p>
 
             <h3>Retiring a Character</h3>
@@ -1521,10 +1561,10 @@
             <h3>Server Commands</h3>
             <p>
               Besides syncing the game state, the server can send
-              <strong>commands</strong> (e.g. change HP, toggle an element, play
-              a sound) that GHS validates and executes like an action in the
-              UI, including an undo step. This allows external tools and
-              devices to control the game.
+              <strong>commands</strong> (e.g. change HP, add a condition, toggle
+              an element, play a soundboard sound) that GHS validates and
+              executes like an action in the UI, including an undo step. This
+              allows external tools and devices to control the game.
             </p>
 
             <h3>Self-Hosting</h3>
@@ -1595,8 +1635,9 @@
             </p>
             <p>
               If the data of an edition your game uses cannot be loaded, GHS
-              shows a warning and stops saving to keep your game from being
-              saved incomplete. Choose <strong>Reload</strong> to try again, or
+              does not load the game and shows a warning, so your game is not
+              saved incomplete (e.g. without the current scenario). Choose
+              <strong>Reload</strong> to try again, or
               <strong>Continue anyway</strong> (everything using the missing
               data gets lost).
             </p>
@@ -1678,9 +1719,6 @@
               <li>
                 <strong>Event Cards</strong>: enable road, city, and outpost
                 event drawing (requires Party Sheet). <em>[default: off]</em>
-              </li>
-              <li>
-                <strong>Forteller Campaign Link</strong>: paste the link of your Forteller campaign (forteller.gg/play/...) per edition; scenarios, sections and events then link to their narration in Forteller.
               </li>
               <li>
                 <strong>AM Deck with Advantage/Disadvantage</strong>: track
@@ -1827,7 +1865,8 @@
                 number instead of initiative. <em>[default: off]</em>
               </li>
               <li>
-                <strong>Ability Cards</strong>: play with ability cards per character (see Character Ability Cards). <em>[default: off]</em>
+                <strong>Ability Cards</strong>: play with ability cards per
+                character (see Character Ability Cards). <em>[default: off]</em>
               </li>
               <li>
                 <strong>Display Hand Size &amp; Level</strong>: show hand-size
@@ -1995,8 +2034,8 @@
               <li>
                 <strong>Equip Random Item from Loot</strong>: add the item of a
                 random item loot card to the looting character and equip it (or
-                sell it, if already owned); if disabled, the item is only
-                unlocked (requires Apply Loot to Character).
+                sell it, if already owned); if disabled, the item is unlocked
+                for the party instead (requires Apply Loot to Character).
                 <em>[default: on]</em>
               </li>
               <li>
@@ -2009,7 +2048,9 @@
                 the calendar. <em>[default: on]</em>
               </li>
               <li>
-                <strong>Auto. apply calendar sections</strong>: apply the effects of calendar sections when passing a week instead of opening each section. <em>[default: on]</em>
+                <strong>Auto. apply calendar sections</strong>: apply the
+                effects of calendar sections when passing a week instead of
+                opening each section. <em>[default: on]</em>
               </li>
               <li>
                 <strong>Apply Building Bonuses</strong>: auto-apply building
@@ -2028,7 +2069,9 @@
                 challenges (requires Challenges). <em>[default: on]</em>
               </li>
               <li>
-                <strong>Challenges Reminder</strong>: remind before the first round if not all challenge cards are drawn (requires Challenges). <em>[default: on]</em>
+                <strong>Challenges Reminder</strong>: remind before the first
+                round if not all challenge cards are drawn (requires
+                Challenges). <em>[default: on]</em>
               </li>
               <li>
                 <strong>Trials</strong>: enable FH trial cards (shown only when
@@ -2071,13 +2114,18 @@
                 campaigns. <em>[default: off]</em>
               </li>
               <li>
-                <strong>Add Gloomhaven 2nd Edition Items</strong>: include GH2e items in FH campaigns as stated in the official FAQ. <em>[default: off]</em>
+                <strong>Add Gloomhaven 2nd Edition Items</strong>: include GH2e
+                items in FH campaigns as stated in the official FAQ.
+                <em>[default: off]</em>
               </li>
               <li>
-                <strong>Add Frosthaven Items</strong>: include FH items in GH2e campaigns as stated in the official FAQ. <em>[default: off]</em>
+                <strong>Add Frosthaven Items</strong>: include FH items in GH2e
+                campaigns as stated in the official FAQ. <em>[default: off]</em>
               </li>
               <li>
-                <strong>Always Faction Envelopes</strong>: unlock the content of the sealed GH2e faction envelopes for all campaigns. <em>[default: off]</em>
+                <strong>Always Faction Envelopes</strong>: unlock the content of
+                the sealed GH2e faction envelopes for all campaigns.
+                <em>[default: off]</em>
               </li>
               <li>
                 <strong>Advantage/Disadvantage Rolling House Rule</strong>:
@@ -2121,6 +2169,12 @@
               <li>
                 <strong>Limit Monster Standees</strong>: enforce BB standee
                 limits. <em>[default: on]</em>
+              </li>
+              <li>
+                <strong>Forteller Campaign Link</strong>: paste the link of your
+                Forteller campaign (forteller.gg/play/...) per edition;
+                scenarios, sections and events then link to their narration in
+                Forteller.
               </li>
             </ul>
 
@@ -2255,7 +2309,8 @@
               </li>
               <li>
                 <strong>Character Full View</strong>: double-click a character
-                icon to open a standalone full view (board and sheet). <em>[default: off]</em>
+                icon to open a standalone full view (board and sheet).
+                <em>[default: off]</em>
               </li>
               <li>
                 <strong>Compact Character Boards</strong>: smaller character
@@ -2313,7 +2368,8 @@
             <h4>Game Clock</h4>
             <ul>
               <li>
-                <strong>Round Clock</strong>: show the time of the round and in-between next to the Draw button. <em>[default: on]</em>
+                <strong>Round Clock</strong>: show the time of the round and
+                in-between next to the Draw button. <em>[default: on]</em>
               </li>
               <li>
                 <strong>Game Clock</strong>: display a play-time timer.
@@ -2352,7 +2408,9 @@
                 <em>[default: 100]</em>
               </li>
               <li>
-                <strong>Max. number of log entries</strong>: length of the log (see Undo &amp; Redo); -1 for unlimited. <em>[default: 1000]</em>
+                <strong>Max. number of log entries</strong>: length of the log
+                (see Undo &amp; Redo); -1 for unlimited.
+                <em>[default: 1000]</em>
               </li>
               <li>
                 <strong>Long Press for Double-Click</strong>: use long-press
@@ -2368,23 +2426,28 @@
                 <em>[default: on]</em>
               </li>
               <li>
-                <strong>Scroll Wheel Values</strong>: change values with the mouse or trackpad scroll wheel; hold Shift for steps of 5. <em>[default: on]</em>
+                <strong>Scroll Wheel Values</strong>: change values with the
+                mouse or trackpad scroll wheel; hold Shift for steps of 5.
+                <em>[default: on]</em>
               </li>
               <li>
-                <strong>Drag/Scroll HP</strong>: drag to adjust hit points (requires
+                <strong>Drag/Scroll HP</strong>: drag to adjust hit points
+                (requires Drag Values or Scroll Wheel Values).
+                <em>[default: on]</em>
+              </li>
+              <li>
+                <strong>Drag/Scroll Initiative</strong>: drag to adjust
+                initiative (requires Drag Values or Scroll Wheel Values).
+                <em>[default: on]</em>
+              </li>
+              <li>
+                <strong>Drag/Scroll Loot</strong>: drag to adjust loot (requires
                 Drag Values or Scroll Wheel Values). <em>[default: on]</em>
               </li>
               <li>
-                <strong>Drag/Scroll Initiative</strong>: drag to adjust initiative
-                (requires Drag Values or Scroll Wheel Values). <em>[default: on]</em>
-              </li>
-              <li>
-                <strong>Drag/Scroll Loot</strong>: drag to adjust loot (requires Drag
-                Values or Scroll Wheel Values). <em>[default: on]</em>
-              </li>
-              <li>
-                <strong>Drag/Scroll XP</strong>: drag to adjust experience (requires
-                Drag Values or Scroll Wheel Values). <em>[default: on]</em>
+                <strong>Drag/Scroll XP</strong>: drag to adjust experience
+                (requires Drag Values or Scroll Wheel Values).
+                <em>[default: on]</em>
               </li>
             </ul>
             <h4>Presets</h4>
@@ -2398,10 +2461,9 @@
                 Assistant behaviour.
               </li>
               <li>
-                <strong>Debug Settings</strong>: open advanced debug tools,
-                e.g. the <strong>Soundboard</strong> (sounds by id and URL,
-                played by their position in the list - sync this setting across
-                clients).
+                <strong>Debug Settings</strong>: open advanced debug tools, e.g.
+                the <strong>Soundboard</strong> (sounds by id and URL, played by
+                their position in the list - sync this setting across clients).
               </li>
             </ul>
 
