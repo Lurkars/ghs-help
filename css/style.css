@@ -453,6 +453,7 @@ body {
 .badge-bb   { background: #d4509a; color: #fff; }
 .badge-mp   { background: #556b2f; color: #fff; }
 .badge-ccug { background: #2e7d6b; color: #fff; }
+.badge-rpg  { background: #6b4226; color: #fff; }
 .badge-all  { background: var(--ghs-color-darkgray); color: var(--ghs-color-yellow); }
 
 .callout {
